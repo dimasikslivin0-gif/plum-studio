@@ -72,8 +72,6 @@ html:not(.js) .top{position:absolute;background:var(--brand-deep)}
 @media (hover:hover){.cart-btn:hover{background:#4B4E30}}
 .cart-btn svg{width:20px;height:20px}
 .cart-btn__n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--milk);color:var(--brand-deep);font-size:13px;display:grid;place-items:center}
-.cart-btn.bump{animation:bump .45s var(--ease)}
-@keyframes bump{35%{transform:scale(1.12)}}
 
 /* первый экран */
 .hero{position:relative;background:var(--brand);color:var(--milk);padding:130px 0 0}
@@ -141,12 +139,13 @@ html:not(.js) .top{position:absolute;background:var(--brand-deep)}
 .add:active{transform:scale(.95);transition-duration:.12s}
 .add svg{width:22px;height:22px}
 .add[aria-pressed="true"]{background:var(--accent)}
-.add[aria-pressed="true"] .i-plus,.add:not([aria-pressed="true"]) .i-check{display:none}
+.add svg{grid-area:1/1;transition:opacity .18s var(--ease-out),transform .18s var(--ease-out)}
+.add[aria-pressed="true"] .i-plus,.add:not([aria-pressed="true"]) .i-check{opacity:0;transform:scale(.6)}
 .item__info{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0 0}
 .item__name{font:500 18px/1.3 var(--text);margin:0;letter-spacing:0}
 .item__note{margin:4px 0 0;color:var(--ink-soft);font-size:15px}
 .tag{flex:none;font:italic 600 22px/1 var(--price);color:var(--brand);white-space:nowrap;font-variant-numeric:lining-nums}
-.fly{position:fixed;z-index:50;border-radius:14px;object-fit:cover;pointer-events:none;box-shadow:0 14px 30px -10px rgba(20,10,18,.5)}
+.fly{position:fixed;z-index:50;left:0;top:0;width:56px;height:56px;border-radius:50%;object-fit:cover;pointer-events:none;border:2px solid var(--milk);box-shadow:0 10px 24px -8px rgba(20,10,18,.55);will-change:transform}
 
 /* процесс */
 .craft{background:var(--brand-deep);color:var(--milk);padding:120px 0}
@@ -273,6 +272,7 @@ body.cart-open .drawer{transform:none;visibility:visible}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .add svg{transform:none!important}
   .badge svg{animation:none}
   .js .drip,.js .seam::before,.js .leaf{animation:none}
   .js .hero h1,.js .hero h1 .hand,.js .hero__lead,.js .hero__btns,.js .hero .frame,.js .badge{animation:fade .4s ease both}
@@ -535,28 +535,41 @@ const PRODUCTS = [
       b.setAttribute('aria-label', (on ? 'Убрать из корзины: ' : 'Добавить в корзину: ') + byId[el.dataset.id].name); });
   }
 
-  // фото «летит» в корзину: показывает, куда ушла вещь
-  function fly(img) {
-    const target = innerWidth <= 600 && $('[data-mbar]').classList.contains('show') ? $('[data-mbar] .btn') : $('.cart-btn');
-    if (reduce || !img.animate || !target) return Promise.resolve();
-    const a = img.getBoundingClientRect(), b = target.getBoundingClientRect();
-    const c = img.cloneNode(); c.className = 'fly'; c.removeAttribute('loading'); c.removeAttribute('style');
-    Object.assign(c.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
-    document.body.append(c);
-    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    return c.animate([
-      { transform: 'translate(0,0) scale(1)', opacity: 1, borderRadius: '22px' },
-      { transform: `translate(${dx * .55}px,${dy * .35 - 60}px) scale(.45)`, opacity: 1, offset: .55 },
-      { transform: `translate(${dx}px,${dy}px) scale(.08)`, opacity: .2, borderRadius: '50%' }
-    ], { duration: 650, easing: 'cubic-bezier(.5,0,.2,1)' }).finished.then(() => c.remove());
+  // кружок с фото вещи летит от кнопки «+» в корзину: показывает, куда ушла вещь
+  function cartTarget() {
+    const mbar = $('[data-mbar]');
+    if (innerWidth <= 600 && mbar.classList.contains('show')) {
+      // плашка снизу может ещё выезжать: берём её конечное место (offset* без учёта transform)
+      const btn = mbar.querySelector('.btn');
+      return { el: btn, x: mbar.offsetLeft + btn.offsetLeft + btn.offsetWidth / 2, y: mbar.offsetTop + btn.offsetTop + btn.offsetHeight / 2 };
+    }
+    const cb = $('.cart-btn__n') || $('.cart-btn'), r = cb.getBoundingClientRect();
+    return { el: cb, x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
-  const bump = () => { const cb = $('.cart-btn'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); };
+  function fly(img, from) {
+    const t = cartTarget();
+    if (reduce || !img.animate) return Promise.resolve(t.el);
+    const a = from.getBoundingClientRect(), S = 56;
+    const x0 = a.left + a.width / 2 - S / 2, y0 = a.top + a.height / 2 - S / 2;
+    const x1 = t.x - S / 2, y1 = t.y - S / 2;
+    const c = document.createElement('img'); c.className = 'fly'; c.src = img.currentSrc || img.src; c.alt = '';
+    document.body.append(c);
+    return c.animate([
+      { transform: `translate(${x0}px,${y0}px) scale(.9)`, opacity: 0, easing: 'cubic-bezier(.23,1,.32,1)' },
+      { transform: `translate(${x0}px,${y0 - 12}px) scale(1)`, opacity: 1, offset: .14, easing: 'cubic-bezier(.77,0,.175,1)' },
+      { transform: `translate(${x1}px,${y1}px) scale(.4)`, opacity: 1, offset: .88, easing: 'cubic-bezier(.23,1,.32,1)' },
+      { transform: `translate(${x1}px,${y1}px) scale(.3)`, opacity: 0 }
+    ], { duration: 500, easing: 'linear' }).finished.then(() => { c.remove(); return t.el; });
+  }
+  // счётчик «принимает» вещь: короткий толчок там, куда она прилетела
+  const bump = el => { if (!el || reduce || !el.animate) return;
+    el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' }); };
 
   document.addEventListener('click', e => {
     const add = e.target.closest('.add');
     if (add) { const item = add.closest('.item'), id = item.dataset.id, adding = !cart.includes(id);
       cart = adding ? [...cart, id] : cart.filter(x => x !== id); save(); render();
-      if (adding) fly(item.querySelector('img')).then(bump); }
+      if (adding) fly(item.querySelector('img'), add).then(bump); }
     const rm = e.target.closest('[data-rm]');
     if (rm) { cart = cart.filter(x => x !== rm.dataset.rm); save(); render(); }
     if (e.target.closest('[data-open-cart]')) openCart(true);
