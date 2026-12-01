@@ -90,9 +90,10 @@ html:not(.js) .top{position:absolute;background:var(--brand-deep)}
 .badge__mark{position:absolute;inset:27px;border-radius:50%;background:var(--fruit);display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(20,8,18,.6)}
 .badge__mark img{width:68%;height:auto}
 .badge svg{position:absolute;inset:0}
-.js .badge svg{animation:turn 4.5s 1s var(--ease-out) both}
+.js .badge svg{animation:spin 26s linear infinite}
+.paused .badge svg{animation-play-state:paused}
 .badge text{font:600 13px var(--text);letter-spacing:.08em;fill:var(--milk)}
-@keyframes turn{from{transform:rotate(-100deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* переход: глазурь стекает, на ней ветка сливы */
 .seam{position:relative;background:var(--cream);height:clamp(160px,17vw,250px);overflow:hidden}
