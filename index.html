@@ -223,6 +223,7 @@ body.cart-open .drawer{transform:none;visibility:visible}
 .field input:focus-visible{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
 .field input[aria-invalid="true"]{border-color:#B3261E}
 .err{color:#B3261E;font-size:14px;margin:6px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-soft)}
 .consent input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--brand);flex:none}
 .form .btn{width:100%;justify-content:center;margin-top:6px}
@@ -313,7 +314,7 @@ body.cart-open .drawer{transform:none;visibility:visible}
     <div class="wrap hero__grid">
       <div>
         <h1>Керамика для уюта <span class="hand">в вашем доме</span></h1>
-        <p class="hero__lead">Меня зовут Марина Сливина, я леплю кружки, миски и вазы в Краснодаре. Каждая вещь ручной работы и в одном экземпляре. Готовые отправлю по России за 3-5 дней.</p>
+        <p class="hero__lead">Меня зовут Марина Сливина. Я леплю кружки, чайники, шкатулки и новогодний декор в Краснодаре. Всё сделано руками, двух одинаковых вещей не бывает. Готовые отправлю по России за 3-5 дней.</p>
         <div class="hero__btns">
           <a class="btn btn--light" href="#shop">Выбрать работу
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -321,7 +322,7 @@ body.cart-open .drawer{transform:none;visibility:visible}
         </div>
       </div>
       <div class="hero__art">
-        <div class="frame"><img src="img/ai-hero.jpg" data-source="ai-stand-in" alt="Ваза с потёками сливовой глазури, две кружки и миска со сливами на льняной скатерти" width="1104" height="1472" fetchpriority="high"></div>
+        <div class="frame"><img src="img/w-hero.jpg" alt="Чашки, блюдца и баночки-ульи с вылепленными пчёлками и цветами на деревянном столе в саду" width="900" height="1200" fetchpriority="high"></div>
         <svg class="leaf" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 52C4 59 3 64 2 68" stroke="#5E4A3A" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M6 52C20 18 62 2 116 10C100 40 60 66 6 52Z" fill="#83845A"/><path d="M8 51C40 38 72 24 108 13" stroke="#A3A671" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
         <div class="badge" aria-hidden="true">
           <svg viewBox="0 0 150 150"><defs><path id="ring" d="M75 75m-62 0a62 62 0 1 1 124 0a62 62 0 1 1 -124 0"/></defs><text textLength="388" lengthAdjust="spacingAndGlyphs"><textPath href="#ring" textLength="388" lengthAdjust="spacingAndGlyphs">РУЧНАЯ РАБОТА • КРАСНОДАР • PLUM STUDIO • </textPath></text></svg>
@@ -349,53 +350,89 @@ body.cart-open .drawer{transform:none;visibility:visible}
         </div>
       </div>
       <div class="grid" data-grid>
-      <article class="item" data-id="set" data-state="stock">
-      <div class="item__media"><img src="img/ai-p-tumblers.jpg" alt="Четыре светлых глиняных стакана в ряд на льняной скатерти" width="1100" height="826" loading="lazy">
-      <span class="item__status">В наличии</span>
-      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Стаканы «Лён», 4 шт."><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
-      <div class="item__info"><div><h3 class="item__name">Стаканы «Лён», 4 шт.</h3><p class="item__note">Глина без глазури снаружи</p></div><span class="tag">3&nbsp;200 ₽</span></div>
-      </article>
-      <article class="item" data-id="plum" data-state="stock">
-      <div class="item__media"><img src="img/ai-p-mug-plum.jpg" alt="Молочная кружка с потёками сливовой глазури у края" width="1024" height="1024" loading="lazy">
-      <span class="item__status">В наличии</span>
-      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Кружка «Слива»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
-      <div class="item__info"><div><h3 class="item__name">Кружка «Слива»</h3><p class="item__note">Около 350 мл, глазурь стекает по-разному</p></div><span class="tag">1&nbsp;800 ₽</span></div>
-      </article>
-      <article class="item" data-id="plate" data-state="order">
-      <div class="item__media"><img src="img/ai-p-plate-plums.jpg" alt="Светлая тарелка с нарисованными по краю сливами и листьями" width="1100" height="1100" loading="lazy">
+      <article class="item" data-id="tree" data-state="order">
+      <div class="item__media"><img src="img/w-tree.jpg" alt="Две белые керамические ёлочки со звёздами, светятся изнутри через дырочки" width="900" height="1200" loading="lazy">
       <span class="item__status item__status--order">Под заказ</span>
-      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Тарелка «Сливовый сад»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
-      <div class="item__info"><div><h3 class="item__name">Тарелка «Сливовый сад»</h3><p class="item__note">Роспись вручную</p></div><span class="tag">2&nbsp;100 ₽</span></div>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Ёлочка-светильник"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Ёлочка-светильник</h3><p class="item__note">Внутри свеча, свет идёт через узор</p></div><span class="tag">3&nbsp;500 ₽</span></div>
       </article>
-      <article class="item" data-id="drop" data-state="stock">
-      <div class="item__media"><img src="img/ai-p-vase-drop.jpg" alt="Высокая ваза-капля с молочной глазурью в тёмную крапинку и сухоцветами" width="864" height="1152" loading="lazy">
+      <article class="item" data-id="houses" data-state="stock">
+      <div class="item__media"><img src="img/w-houses.jpg" alt="Две тарелки в форме домиков с окнами, дверью и заснеженными ёлками" width="900" height="1200" loading="lazy">
       <span class="item__status">В наличии</span>
-      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Ваза «Капля»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
-      <div class="item__info"><div><h3 class="item__name">Ваза «Капля»</h3><p class="item__note">Для сухоцветов, высота около 30 см</p></div><span class="tag">4&nbsp;900 ₽</span></div>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Тарелочки «Домики»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Тарелочки «Домики»</h3><p class="item__note">Зимний сюжет, роспись вручную</p></div><span class="tag">1&nbsp;800 ₽</span></div>
       </article>
-      <article class="item" data-id="bowl" data-state="order">
-      <div class="item__media"><img src="img/ai-p-bowl-olive.jpg" alt="Глубокая миска с блестящей оливковой глазурью" width="1100" height="826" loading="lazy">
+      <article class="item" data-id="gnomes" data-state="order">
+      <div class="item__media"><img src="img/w-gnomes.jpg" alt="Три керамических гнома в красных колпаках" width="768" height="960" loading="lazy">
       <span class="item__status item__status--order">Под заказ</span>
-      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Миска «Олива»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
-      <div class="item__info"><div><h3 class="item__name">Миска «Олива»</h3><p class="item__note">Для супа и салата</p></div><span class="tag">2&nbsp;300 ₽</span></div>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Новогодние гномы"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Новогодние гномы</h3><p class="item__note">Каждого леплю отдельно</p></div><span class="tag">2&nbsp;200 ₽</span></div>
       </article>
-      <article class="item" data-id="leaf" data-state="stock">
-      <div class="item__media"><img src="img/ai-p-mug-leaf.jpg" alt="Молочная кружка с нарисованной сливой на ветке" width="1100" height="1100" loading="lazy">
+      <article class="item" data-id="floral" data-state="stock">
+      <div class="item__media"><img src="img/w-floral.jpg" alt="Две кружки с чёрно-белым цветочным узором, у одной красная ручка, у другой жёлтая" width="1086" height="1086" loading="lazy">
       <span class="item__status">В наличии</span>
-      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Кружка «Молоко»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
-      <div class="item__info"><div><h3 class="item__name">Кружка «Молоко»</h3><p class="item__note">Около 300 мл, роспись вручную</p></div><span class="tag">1&nbsp;650 ₽</span></div>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Кружки «Цветы»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Кружки «Цветы»</h3><p class="item__note">Чёрно-белая роспись, яркая ручка</p></div><span class="tag">2&nbsp;400 ₽</span></div>
       </article>
-      <article class="item" data-id="stone" data-state="order">
-      <div class="item__media"><img src="img/ai-p-vase-stone.jpg" alt="Круглая серая ваза с точечным рельефом" width="960" height="1280" loading="lazy">
+      <article class="item" data-id="bees" data-state="stock">
+      <div class="item__media"><img src="img/w-bees.jpg" alt="Чашки и блюдца с вылепленными пчёлками и белыми цветами" width="900" height="1200" loading="lazy">
+      <span class="item__status">В наличии</span>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Чайная пара «Пчёлки»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Чайная пара «Пчёлки»</h3><p class="item__note">Пчёлки и цветы слеплены вручную</p></div><span class="tag">3&nbsp;200 ₽</span></div>
+      </article>
+      <article class="item" data-id="flower" data-state="order">
+      <div class="item__media"><img src="img/w-flower.jpg" alt="Бирюзовая шкатулка с крышкой в виде крупного цветка" width="768" height="1024" loading="lazy">
       <span class="item__status item__status--order">Под заказ</span>
-      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Ваза «Камень»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
-      <div class="item__info"><div><h3 class="item__name">Ваза «Камень»</h3><p class="item__note">Фактура штампом по сырой глине</p></div><span class="tag">5&nbsp;600 ₽</span></div>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Шкатулка «Бирюзовый цветок»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Шкатулка «Бирюзовый цветок»</h3><p class="item__note">Крышка-цветок, для мелочей</p></div><span class="tag">3&nbsp;800 ₽</span></div>
       </article>
-      <article class="item" data-id="moss" data-state="stock">
-      <div class="item__media"><img src="img/ai-p-pial-moss.jpg" alt="Пиала на ножке, зелёная глазурь стекает по терракотовой глине" width="1100" height="1100" loading="lazy">
+      <article class="item" data-id="teapot" data-state="order">
+      <div class="item__media"><img src="img/w-teapot.jpg" alt="Чайник в светлой пятнистой глазури с ручкой в виде ветки" width="897" height="1200" loading="lazy">
+      <span class="item__status item__status--order">Под заказ</span>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Чайник «Ветка»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Чайник «Ветка»</h3><p class="item__note">Ручка-ветка, природная глазурь</p></div><span class="tag">6&nbsp;500 ₽</span></div>
+      </article>
+      <article class="item" data-id="mushroom" data-state="order">
+      <div class="item__media"><img src="img/w-mushroom.jpg" alt="Бирюзовый чайник с вылепленными красными мухоморами" width="768" height="1024" loading="lazy">
+      <span class="item__status item__status--order">Под заказ</span>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Чайник «Мухоморы»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Чайник «Мухоморы»</h3><p class="item__note">Грибы вылеплены вручную</p></div><span class="tag">6&nbsp;000 ₽</span></div>
+      </article>
+      <article class="item" data-id="acorn" data-state="order">
+      <div class="item__media"><img src="img/w-acorn.jpg" alt="Шкатулка в форме жёлудя с фактурной крышкой-шляпкой" width="768" height="968" loading="lazy">
+      <span class="item__status item__status--order">Под заказ</span>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Шкатулка «Жёлудь»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Шкатулка «Жёлудь»</h3><p class="item__note">Крышка-шляпка с рельефом</p></div><span class="tag">3&nbsp;200 ₽</span></div>
+      </article>
+      <article class="item" data-id="tulip" data-state="order">
+      <div class="item__media"><img src="img/w-tulip.jpg" alt="Два белых подсвечника в форме тюльпанов на изогнутых стеблях" width="768" height="1024" loading="lazy">
+      <span class="item__status item__status--order">Под заказ</span>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Подсвечники «Тюльпаны»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Подсвечники «Тюльпаны»</h3><p class="item__note">Пара, каждая уникальна</p></div><span class="tag">4&nbsp;200 ₽</span></div>
+      </article>
+      <article class="item" data-id="shell" data-state="order">
+      <div class="item__media"><img src="img/w-shell.jpg" alt="Ваза в форме ракушки с металлическим блеском и белыми цветами" width="962" height="1200" loading="lazy">
+      <span class="item__status item__status--order">Под заказ</span>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Ваза «Ракушка»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Ваза «Ракушка»</h3><p class="item__note">Для живых и сухих цветов</p></div><span class="tag">4&nbsp;500 ₽</span></div>
+      </article>
+      <article class="item" data-id="pumpkin" data-state="order">
+      <div class="item__media"><img src="img/w-pumpkin.jpg" alt="Оранжевая сахарница-тыква с лепными листьями и ручками-завитками" width="907" height="1200" loading="lazy">
+      <span class="item__status item__status--order">Под заказ</span>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Сахарница «Тыква»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Сахарница «Тыква»</h3><p class="item__note">Лепные листья и цветы</p></div><span class="tag">5&nbsp;500 ₽</span></div>
+      </article>
+      <article class="item" data-id="cup" data-state="stock">
+      <div class="item__media"><img src="img/w-cup.jpg" alt="Чашка на ножке и блюдце в бело-синей глазури с коричневым краем" width="900" height="1200" loading="lazy">
       <span class="item__status">В наличии</span>
-      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Пиала «Мох»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
-      <div class="item__info"><div><h3 class="item__name">Пиала «Мох»</h3><p class="item__note">Глазурь стекает по-разному на каждой</p></div><span class="tag">1&nbsp;400 ₽</span></div>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Чайная пара «Глазурь»"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Чайная пара «Глазурь»</h3><p class="item__note">Узор глазури не повторяется</p></div><span class="tag">3&nbsp;000 ₽</span></div>
+      </article>
+      <article class="item" data-id="custom" data-state="order">
+      <div class="item__media"><img src="img/w-custom.jpg" alt="Кружки с объёмным футбольным мячом и красными боксёрскими перчатками" width="1200" height="1200" loading="lazy">
+      <span class="item__status item__status--order">Под заказ</span>
+      <button class="add" type="button" aria-pressed="false" aria-label="Добавить в корзину: Кружка с вашим сюжетом"><svg class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></div>
+      <div class="item__info"><div><h3 class="item__name">Кружка с вашим сюжетом</h3><p class="item__note">Футбол, бокс, хобби: придумаем вместе</p></div><span class="tag">2&nbsp;800 ₽</span></div>
       </article>
       </div>
     </div>
@@ -405,12 +442,12 @@ body.cart-open .drawer{transform:none;visibility:visible}
     <div class="wrap">
       <div class="craft__head">
         <h2 id="craft-h">Каждую вещь я делаю сама</h2>
-        <p>Поэтому двух одинаковых не бывает: глазурь каждый раз ложится по-своему.</p>
+        <p>Даже простая кружка делается несколько недель. А иногда глазурь стекает совсем не так, как я задумывала, и так мне нравится даже больше.</p>
       </div>
       <div class="steps">
-        <div class="step"><div class="step__img"><img src="img/ai-step1.jpg" data-source="ai-stand-in" width="1104" height="1472" alt="Руки формуют миску на гончарном круге" loading="lazy"></div><h3>Леплю</h3><p>Вытягиваю форму на гончарном круге или собираю из пластов глины.</p></div>
-        <div class="step"><div class="step__img"><img src="img/ai-step2.jpg" data-source="ai-stand-in" width="1104" height="1472" alt="Кисть рисует сливы и листья на светлой тарелке" loading="lazy"></div><h3>Расписываю</h3><p>Узоры наношу кистью, поэтому они немного отличаются от вещи к вещи.</p></div>
-        <div class="step"><div class="step__img"><img src="img/ai-step3.jpg" data-source="ai-stand-in" width="1104" height="1472" alt="Пробники глазурей сливового, оливкового и молочного цвета на стене у печи" loading="lazy"></div><h3>Глазурую и обжигаю</h3><p>Цвет проявляется только в печи, поэтому каждый оттенок сначала проверяю на пробнике.</p></div>
+        <div class="step"><div class="step__img"><img src="img/w-step1.jpg" alt="Руки мастера формуют глину на гончарном круге" width="900" height="1200" loading="lazy"></div><h3>Леплю</h3><p>Чаще руками, из пласта или жгутов. А недавно освоила гончарный круг и влюбилась в него.</p></div>
+        <div class="step"><div class="step__img"><img src="img/w-step2.jpg" alt="Кружки после первого обжига, ещё без глазури, стоят в ряд на полке" width="960" height="1200" loading="lazy"></div><h3>Сушу и обжигаю</h3><p>Изделие сохнет около недели, потом первый обжиг при 1000-1050 °C. После него глина становится твёрдой.</p></div>
+        <div class="step"><div class="step__img"><img src="img/w-step3.jpg" alt="Две кружки с коричневой глазурью, которая стекает неровными потёками" width="900" height="1200" loading="lazy"></div><h3>Глазурую</h3><p>Второй обжиг при 1200-1250 °C даёт цвет и блеск. Что получилось, видно только когда открываешь печь.</p></div>
       </div>
     </div>
   </section>
@@ -431,12 +468,13 @@ body.cart-open .drawer{transform:none;visibility:visible}
 
   <section class="about" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
-      <div class="frame"><img src="img/ai-studio.jpg" data-source="ai-stand-in" width="1104" height="1472" alt="Мастерская: деревянные стеллажи с кружками и мисками, гончарный круг у окна" loading="lazy"></div>
+      <div class="frame"><img src="img/w-about.jpg" alt="Марина Сливина с глиняным кувшином в руках" width="900" height="1200" loading="lazy"></div>
       <div class="about__text">
         <h2 id="about-h">Почему Plum</h2>
         <p class="first">Моя фамилия Сливина, а слива по-английски plum. Так мастерская и стала Plum Studio.</p>
         <p>В логотипе выделены буквы M и S: m взята из конца слова Plum, S из начала слова Studio. А листик от той самой сливы.</p>
-        <p>Здесь будет мой рассказ о себе: с чего началась керамика, из какой глины и какими глазурями я работаю.</p>
+        <p>Глина сначала была хобби. С каждой новой вещью я влюблялась в неё сильнее и в какой-то момент решила заниматься керамикой всерьёз. Учусь до сих пор, каждый день.</p>
+        <p>Мне хочется, чтобы мои вещи жили на столе, а не ждали праздника в шкафу.</p>
         <div class="about__sign"><img src="img/mark.svg" alt=""><div><span class="hand">Марина Сливина</span><small>Plum Studio, Краснодар</small></div></div>
         <a class="ig" href="https://www.instagram.com/_plumstudio_/" rel="noopener" target="_blank">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -480,24 +518,35 @@ body.cart-open .drawer{transform:none;visibility:visible}
         <div class="field"><label for="f-city">Город доставки</label><input id="f-city" name="city" autocomplete="address-level2"></div>
         <label class="consent"><input type="checkbox" name="consent" required><span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span></label>
         <p class="err" role="alert" hidden data-consent-err>Поставьте галочку согласия, без неё заказ не отправить.</p>
-        <button class="btn btn--brand" type="submit">Оформить заказ</button>
+        <div class="hp" aria-hidden="true"><label>Сайт<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn--brand" type="submit" data-submit>Оформить заказ</button>
+        <p class="err" role="alert" hidden data-send-err>Не получилось отправить заказ. Попробуйте ещё раз или позвоните: <a href="tel:+79182717777">8 918 271-77-77</a>.</p>
       </form>
     </div>
   </div>
 </aside>
 
 <script>
-// работы: ВСЕ фото нарисованы нейросетью (HF Z-Image и GPT владельца, 30.11), названия и цены выдуманы.
-// Перед запуском заменить на мамины настоящие фото, названия, цены и наличие.
+// куда уходит заказ: функция в Яндекс Облаке -> бот @plumstudio_bot -> Telegram мамы
+const ORDER_URL = 'https://functions.yandexcloud.net/FUNCTION_ID';
+
+// работы: настоящие фото мамы из её Instagram (архив 01.12.2026). Названия по её подписям.
+// ЦЕНЫ И НАЛИЧИЕ ПРИМЕРНЫЕ – поставлены 01.12 «на свой вкус», ждут подтверждения мамы.
 const PRODUCTS = [
-  { id:'set',   name:'Стаканы «Лён», 4 шт.',  note:'Глина без глазури снаружи',                price:3200, state:'stock', img:'img/ai-p-tumblers.jpg',    w:1100, h:826,  alt:'Четыре светлых глиняных стакана в ряд на льняной скатерти' },
-  { id:'plum',  name:'Кружка «Слива»',        note:'Около 350 мл, глазурь стекает по-разному', price:1800, state:'stock', img:'img/ai-p-mug-plum.jpg',    w:1024, h:1024, alt:'Молочная кружка с потёками сливовой глазури у края' },
-  { id:'plate', name:'Тарелка «Сливовый сад»', note:'Роспись вручную',                         price:2100, state:'order', img:'img/ai-p-plate-plums.jpg', w:1100, h:1100, alt:'Светлая тарелка с нарисованными по краю сливами и листьями' },
-  { id:'drop',  name:'Ваза «Капля»',          note:'Для сухоцветов, высота около 30 см',       price:4900, state:'stock', img:'img/ai-p-vase-drop.jpg',   w:864,  h:1152, alt:'Высокая ваза-капля с молочной глазурью в тёмную крапинку и сухоцветами' },
-  { id:'bowl',  name:'Миска «Олива»',         note:'Для супа и салата',                        price:2300, state:'order', img:'img/ai-p-bowl-olive.jpg',  w:1100, h:826,  alt:'Глубокая миска с блестящей оливковой глазурью' },
-  { id:'leaf',  name:'Кружка «Молоко»',       note:'Около 300 мл, роспись вручную',            price:1650, state:'stock', img:'img/ai-p-mug-leaf.jpg',    w:1100, h:1100, alt:'Молочная кружка с нарисованной сливой на ветке' },
-  { id:'stone', name:'Ваза «Камень»',         note:'Фактура штампом по сырой глине',           price:5600, state:'order', img:'img/ai-p-vase-stone.jpg',  w:960,  h:1280, alt:'Круглая серая ваза с точечным рельефом' },
-  { id:'moss',  name:'Пиала «Мох»',           note:'Глазурь стекает по-разному на каждой',     price:1400, state:'stock', img:'img/ai-p-pial-moss.jpg',   w:1100, h:1100, alt:'Пиала на ножке, зелёная глазурь стекает по терракотовой глине' },
+  { id:'tree', name:'Ёлочка-светильник', note:'Внутри свеча, свет идёт через узор', price:3500, state:'order', img:'img/w-tree.jpg', w:900, h:1200, alt:'Две белые керамические ёлочки со звёздами, светятся изнутри через дырочки' },
+  { id:'houses', name:'Тарелочки «Домики»', note:'Зимний сюжет, роспись вручную', price:1800, state:'stock', img:'img/w-houses.jpg', w:900, h:1200, alt:'Две тарелки в форме домиков с окнами, дверью и заснеженными ёлками' },
+  { id:'gnomes', name:'Новогодние гномы', note:'Каждого леплю отдельно', price:2200, state:'order', img:'img/w-gnomes.jpg', w:768, h:960, alt:'Три керамических гнома в красных колпаках' },
+  { id:'floral', name:'Кружки «Цветы»', note:'Чёрно-белая роспись, яркая ручка', price:2400, state:'stock', img:'img/w-floral.jpg', w:1086, h:1086, alt:'Две кружки с чёрно-белым цветочным узором, у одной красная ручка, у другой жёлтая' },
+  { id:'bees', name:'Чайная пара «Пчёлки»', note:'Пчёлки и цветы слеплены вручную', price:3200, state:'stock', img:'img/w-bees.jpg', w:900, h:1200, alt:'Чашки и блюдца с вылепленными пчёлками и белыми цветами' },
+  { id:'flower', name:'Шкатулка «Бирюзовый цветок»', note:'Крышка-цветок, для мелочей', price:3800, state:'order', img:'img/w-flower.jpg', w:768, h:1024, alt:'Бирюзовая шкатулка с крышкой в виде крупного цветка' },
+  { id:'teapot', name:'Чайник «Ветка»', note:'Ручка-ветка, природная глазурь', price:6500, state:'order', img:'img/w-teapot.jpg', w:897, h:1200, alt:'Чайник в светлой пятнистой глазури с ручкой в виде ветки' },
+  { id:'mushroom', name:'Чайник «Мухоморы»', note:'Грибы вылеплены вручную', price:6000, state:'order', img:'img/w-mushroom.jpg', w:768, h:1024, alt:'Бирюзовый чайник с вылепленными красными мухоморами' },
+  { id:'acorn', name:'Шкатулка «Жёлудь»', note:'Крышка-шляпка с рельефом', price:3200, state:'order', img:'img/w-acorn.jpg', w:768, h:968, alt:'Шкатулка в форме жёлудя с фактурной крышкой-шляпкой' },
+  { id:'tulip', name:'Подсвечники «Тюльпаны»', note:'Пара, каждая уникальна', price:4200, state:'order', img:'img/w-tulip.jpg', w:768, h:1024, alt:'Два белых подсвечника в форме тюльпанов на изогнутых стеблях' },
+  { id:'shell', name:'Ваза «Ракушка»', note:'Для живых и сухих цветов', price:4500, state:'order', img:'img/w-shell.jpg', w:962, h:1200, alt:'Ваза в форме ракушки с металлическим блеском и белыми цветами' },
+  { id:'pumpkin', name:'Сахарница «Тыква»', note:'Лепные листья и цветы', price:5500, state:'order', img:'img/w-pumpkin.jpg', w:907, h:1200, alt:'Оранжевая сахарница-тыква с лепными листьями и ручками-завитками' },
+  { id:'cup', name:'Чайная пара «Глазурь»', note:'Узор глазури не повторяется', price:3000, state:'stock', img:'img/w-cup.jpg', w:900, h:1200, alt:'Чашка на ножке и блюдце в бело-синей глазури с коричневым краем' },
+  { id:'custom', name:'Кружка с вашим сюжетом', note:'Футбол, бокс, хобби: придумаем вместе', price:2800, state:'order', img:'img/w-custom.jpg', w:1200, h:1200, alt:'Кружки с объёмным футбольным мячом и красными боксёрскими перчатками' },
 ];
 
 (() => {
@@ -598,8 +647,18 @@ const PRODUCTS = [
       inp.setAttribute('aria-invalid', fail); err.hidden = !fail; if (fail && !bad) bad = inp; });
     const c = f.elements.consent; $('[data-consent-err]').hidden = c.checked; if (!c.checked && !bad) bad = c;
     if (bad) { bad.focus(); return; }
-    $('[data-body]').innerHTML = '<div class="sent"><span class="hand">Спасибо за заказ!</span><p>Я перезвоню вам в течение дня.</p></div>';
-    cart = []; save(); $$('[data-count]').forEach(n => n.textContent = 0); $('[data-mbar]').classList.remove('show');
+    const btn = $('[data-submit]'), serr = $('[data-send-err]');
+    if (btn.disabled) return;
+    btn.disabled = true; btn.textContent = 'Отправляю…'; serr.hidden = true;
+    const order = { name: f.elements.name.value, phone: f.elements.phone.value, city: f.elements.city.value,
+      consent: true, website: f.elements.website.value,
+      items: cart.map(id => byId[id]).filter(Boolean).map(p => ({ name: p.name, price: p.price, state: p.state })) };
+    fetch(ORDER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => { if (!d.ok) throw 0;
+        $('[data-body]').innerHTML = '<div class="sent"><span class="hand">Спасибо за заказ!</span><p>Я перезвоню вам в течение дня.</p></div>';
+        cart = []; save(); $$('[data-count]').forEach(n => n.textContent = 0); $('[data-mbar]').classList.remove('show'); render(); })
+      .catch(() => { btn.disabled = false; btn.textContent = 'Оформить заказ'; serr.hidden = false; });
   });
 
   const bar = $('#top-bar'); const onScroll = () => bar.classList.toggle('is-solid', scrollY > 40);
